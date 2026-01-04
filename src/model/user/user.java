@@ -1,0 +1,72 @@
+package model.user;
+
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+
+//Abstract User class
+public abstract class user {
+    private final int userId;
+    private String username;
+    private String email;
+    private String hashedPassword;
+    private userRole role;
+    private boolean isActive;
+    private final LocalDateTime createdAt;
+
+    //User Contructor
+    protected user(int userId, String username, String email, String hashedPassword, 
+        userRole role, boolean isActive, LocalDateTime createdAt){
+
+        this.userId = userId;
+        this.username = Objects.requireNonNull(username);
+        this.email = Objects.requireNonNull(email);
+        this.hashedPassword = Objects.requireNonNull(hashedPassword);
+        this.role = Objects.requireNonNull(role);
+        this.isActive = true;
+        this.createdAt = java.time.LocalDateTime.now();
+    }
+
+
+    //Behaviours of the user
+    public boolean authenticate(String hashedPassword){
+        return isActive && hash(hashedPassword).equals(this.hashedPassword); 
+    }
+
+    public void deactivate(){
+        this.isActive = false;
+    }
+    public void changeEmail(String newEmail){
+        this.email = Objects.requireNonNull(newEmail);
+    }
+
+    //Getters
+    public int getUserId() {
+        return userId;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public userRole getRole() {
+        return role;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    protected String hash(String input){
+        return Integer.toHexString(input.hashCode());
+    }
+}
+
