@@ -1,6 +1,7 @@
 package model.user;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 //Abstract User class
@@ -40,15 +41,15 @@ public abstract class user {
     }
 
     public String toString() {
-        return "User{" +
-                "userId=" + userId +
-                ", username='" + username + '\'' +
-                ", email='" + email + '\'' +
-                ", hashedPassword='" + hashedPassword + '\'' +
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        return "User: userId=" + userId +
+                ", username=" + username +
+                ", email=" + email +
+                ", hashedPassword=" + hashedPassword +
                 ", role=" + role +
                 ", isActive=" + isActive +
-                ", createdAt=" + createdAt +
-                '}';
+                ", createdAt=" + createdAt.format(formatter);
     }
 
     // Getters

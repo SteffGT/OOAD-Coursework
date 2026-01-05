@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.List;
@@ -165,14 +166,93 @@ public class application {
                                         while (adminSession) {
                                                 System.out.println("========= Owner Menu =========");
                                                 System.out.println("Please select an option:");
-                                                System.out.println("1. View Booking Requests");
-                                                System.out.println("2. Approve/Reject Booking Request");
-                                                System.out.println("3. View Rooms");
-                                                System.out.println("4. Logout");
+                                                System.out.println("1. Show all users");
+                                                System.out.println("2. Show all listings");
+                                                System.out.println("3. Create a new user");
+                                                System.out.println("4. Deactivate a user");
+                                                System.out.println("5. Remove a listing");
+                                                System.out.println("6. Generate a recent report");
+                                                System.out.println("7. Logout");
                                                 System.out.println("==============================");
                                                 int choice = Integer.parseInt(userInput.nextLine());
 
-                                                if (choice == 4) {
+                                                if (choice == 1) {
+                                                        System.out.println(users.findAll());
+                                                } else if (choice == 2) {
+                                                        System.out.println(rooms.findAll());
+                                                } else if (choice == 3) {
+                                                        System.out.println("Please enter the name of the user: ");
+                                                        String name = userInput.nextLine();
+                                                        System.out.println("Please enter an email for the account: ");
+                                                        String userEmail = userInput.nextLine();
+                                                        System.out.print("Please enter the password for the account: ");
+                                                        String pass = userInput.nextLine();
+                                                        System.out.println(
+                                                                        "Please select a role for the user: (eg., student or owner)");
+                                                        String role = userInput.nextLine();
+
+                                                        if (!role.equalsIgnoreCase("student")
+                                                                        && (!role.equalsIgnoreCase("owner"))) {
+                                                                System.out.println("Invalid role selected");
+                                                        } else {
+                                                                user newUser;
+                                                                if (role.equalsIgnoreCase("student")) {
+                                                                        System.out.println(
+                                                                                        "What institution do they study at?");
+                                                                        String uni = userInput.nextLine();
+                                                                        newUser = new student(users.nextId(),
+                                                                                        name,
+                                                                                        userEmail, pass,
+                                                                                        userRole.Student, true,
+                                                                                        LocalDateTime.now(), uni);
+                                                                        users.add(newUser);
+                                                                } else if (role.equalsIgnoreCase("owner")) {
+                                                                        System.out.println(
+                                                                                        "Enter a business for payout details: ");
+                                                                        String pay = userInput.nextLine();
+                                                                        newUser = new owner(users.nextId(), name,
+                                                                                        userEmail,
+                                                                                        pass, userRole.Owner, true,
+                                                                                        LocalDateTime.now(), pay,
+                                                                                        new ArrayList<>());
+                                                                        users.add(newUser);
+                                                                }
+                                                                System.out.println("New user Added");
+                                                        }
+                                                } else if (choice == 4) {
+                                                        System.out.println(
+                                                                        "Please input the ID of the user you wish to deactivate:");
+                                                        int userId = Integer.parseInt(userInput.nextLine());
+                                                        System.out.println(
+                                                                        "To be sure you want to deactivate this user please enter your password: ");
+                                                        String passAttempt = userInput.nextLine();
+                                                        if (currentUser.authenticate(passAttempt)) {
+                                                                users.deactivate(userId);
+                                                        } else {
+                                                                System.out.println("Incorrect password");
+                                                        }
+
+                                                } else if (choice == 5) {
+                                                        System.out.println(
+                                                                        "Please enter teh ID of the listing you would like to remove:");
+                                                        int listingId = Integer.parseInt(userInput.nextLine());
+                                                        rooms.remove(listingId);
+                                                        System.out.println("Room Removed");
+                                                } else if (choice == 6) {
+                                                        System.out.println(
+                                                                        "========== Generating a report for the system ==========");
+                                                        System.out.println("All Current Users:");
+                                                        System.out.println(users.findAll());
+
+                                                        System.out.println("All Current Listings:");
+                                                        System.out.println(rooms.findAll());
+
+                                                        System.out.println("All Current Requests:");
+                                                        System.out.println(requests.findAll());
+
+                                                        System.out.println("========== End of report ==========");
+
+                                                } else if (choice == 7) {
                                                         System.out.println("Logging out. Goodbye!");
                                                         adminSession = false;
                                                 } else {

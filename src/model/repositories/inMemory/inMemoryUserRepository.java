@@ -5,7 +5,7 @@ import java.util.List;
 import model.repositories.userRepository;
 import model.user.user;
 
-public class inMemoryUserRepository implements userRepository{
+public class inMemoryUserRepository implements userRepository {
 
     private final List<user> users = new ArrayList<>();
 
@@ -20,9 +20,9 @@ public class inMemoryUserRepository implements userRepository{
     }
 
     @Override
-    public user findById(int id){
-        for(user u : users){
-            if(u.getUserId() == id){
+    public user findById(int id) {
+        for (user u : users) {
+            if (u.getUserId() == id) {
                 return u;
             }
         }
@@ -30,9 +30,9 @@ public class inMemoryUserRepository implements userRepository{
     }
 
     @Override
-    public user findByEmail(String email){
-        for(user u : users){
-            if(u.getEmail().equals(email)){
+    public user findByEmail(String email) {
+        for (user u : users) {
+            if (u.getEmail().equals(email)) {
                 return u;
             }
         }
@@ -45,7 +45,13 @@ public class inMemoryUserRepository implements userRepository{
     }
 
     @Override
-    public void remove(int id) {
-        users.removeIf(u-> u.getUserId() == id);
+    public void deactivate(int id) {
+        user user = findById(id);
+
+        if (user == null) {
+            System.out.println("User not found");
+        } else {
+            user.deactivate();
+        }
     }
 }

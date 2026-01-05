@@ -14,5 +14,5 @@ public interface userRepository {
 
     List<user> findAll();
 
-    void remove(int id);
+    void deactivate(int id);
 }
