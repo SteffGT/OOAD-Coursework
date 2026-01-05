@@ -15,6 +15,11 @@ public class inMemoryRoomRepository implements roomRepository {
     }
 
     @Override
+    public int nextId() {
+        return rooms.size() + 1;
+    }
+
+    @Override
     public room getRoomId(int id) {
         for (room room : rooms) {
             if (room.getRoomId() == id) {

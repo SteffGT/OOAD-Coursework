@@ -15,6 +15,10 @@ public class inMemoryBookingRequestRepository implements bookingRequestRepositor
         bookingRequests.add(bookingRequest);
     }   
 
+    public int nextId() {
+        return bookingRequests.size() + 1;
+    }
+
     @Override
     public bookingRequest findById(int bookingId){
         for(bookingRequest br : bookingRequests){

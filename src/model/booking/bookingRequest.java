@@ -1,11 +1,10 @@
 package model.booking;
 
 import java.time.LocalDate;
-import model.user.student;
 
 public class bookingRequest {
     private int bookingId;
-    private student user;
+    private int user;
     private int bookedRoom;
     public LocalDate startDate;
     public LocalDate endDate;
@@ -13,7 +12,7 @@ public class bookingRequest {
     private LocalDate dateOfRequest;
     private LocalDate lastUpdated; 
 
-    protected bookingRequest(int bookingId, student user, int bookedRoom, LocalDate startDate,
+    public bookingRequest(int bookingId, int user, int bookedRoom, LocalDate startDate,
         LocalDate endDate, status bookingStatus, LocalDate dateOfRequest, LocalDate lastUpdated){
 
         this.bookingId = bookingId;
@@ -43,12 +42,25 @@ public class bookingRequest {
         this.bookingStatus = status.REJECTED;
     }
 
+    public String toString() {
+        return "bookingRequest{" +
+                "bookingId=" + bookingId +
+                ", user=" + user +
+                ", bookedRoom=" + bookedRoom +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", bookingStatus=" + bookingStatus +
+                ", dateOfRequest=" + dateOfRequest +
+                ", lastUpdated=" + lastUpdated +
+                '}';
+    }
+
     //Getters
     public int getBookingId() {
         return bookingId;
     }
 
-    public student getUser() {
+    public int getUser() {
         return user;
     }
 

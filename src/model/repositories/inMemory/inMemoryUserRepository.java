@@ -1,10 +1,9 @@
 package model.repositories.inMemory;
 
-import model.repositories.userRepository;
-import model.user.user;
-
 import java.util.ArrayList;
 import java.util.List;
+import model.repositories.userRepository;
+import model.user.user;
 
 public class inMemoryUserRepository implements userRepository{
 
@@ -13,6 +12,11 @@ public class inMemoryUserRepository implements userRepository{
     @Override
     public void add(user user) {
         users.add(user);
+    }
+
+    @Override
+    public int nextId() {
+        return users.size() + 1;
     }
 
     @Override

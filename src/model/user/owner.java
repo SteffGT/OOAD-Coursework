@@ -2,6 +2,10 @@ package model.user;
 
 import java.util.ArrayList;
 import java.util.List;
+import model.booking.bookingRequest;
+import model.listing.room;
+import model.repositories.bookingRequestRepository;
+import model.repositories.roomRepository;
 
 public class owner extends user {
 
@@ -21,12 +25,21 @@ public class owner extends user {
         ownerListings.add(roomId);
     }
 
-    public void editListing(int roomId, int weeklyPrice){
-        //Implementation for editing a listing
+    public room editListing(int roomId, roomRepository rooms){
+        return rooms.getRoomId(roomId);
     }
 
-    public void respondToBooking(int bookingId, boolean accepted){
-        //Implementation for responding to a booking request
+    public void respondToBooking(int bookingId, boolean accepted, bookingRequestRepository requests){
+        bookingRequest br = requests.findById(bookingId);
+        if(br == null){
+            throw new IllegalArgumentException("Booking request not found");
+        }
+        if (accepted){
+            br.acceptRequest();
+        } else {
+            br.rejectRequest();
+        }
+        
     }
 
     @Override

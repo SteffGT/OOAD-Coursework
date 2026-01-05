@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import model.booking.bookingRequest;
 import model.listing.*;
 import model.repositories.*;
 import model.repositories.inMemory.*;
@@ -37,10 +38,25 @@ public class application {
         rooms.add(Room);
         Owner.addRooms(Room.getRoomId());
 
-        System.out.println("==================== All Rooms ====================");
-        System.out.println(rooms.findAll());
+        bookingRequest Request = new bookingRequest(requests.nextId(), Room.getRoomId(), Student.getUserId(),
+                java.time.LocalDate.of(2024, 10, 1), java.time.LocalDate.of(2024, 10, 7),
+                model.booking.status.PENDING, java.time.LocalDate.now(), java.time.LocalDate.now());
 
-        System.out.println("==================== All Users ====================");
-        System.out.println(users.findAll());
+        requests.add(Request);
+
+        // Display all booking requests
+        System.out.println("=========================== Booking Requests ===========================");
+        System.out.println(requests.findAll());
+
+        Owner.respondToBooking(Request.getBookingId(), true, requests);
+
+        System.out.println("=========================== After change ===========================");
+        System.out.println(requests.findAll());
+
+        Owner.respondToBooking(Request.getBookingId(), false, requests);
+
+        System.out.println("=========================== After change ===========================");
+        System.out.println(requests.findAll());
+
     }
 }

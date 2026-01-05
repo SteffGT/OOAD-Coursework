@@ -6,6 +6,7 @@ import model.booking.status;
 
 public interface bookingRequestRepository{
     void add(bookingRequest request);
+    int nextId();
     bookingRequest findById(int id);
     bookingRequest findByRoom(int bookedRoom);
     bookingRequest findAll();
