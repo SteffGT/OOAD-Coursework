@@ -1,8 +1,12 @@
 package model.user;
 
+import java.util.List;
 import java.util.Objects;
+import java.time.LocalDate;
 
 import model.listing.room;
+import model.repositories.bookingRequestRepository;
+import model.repositories.roomRepository;
 
 public class student extends user {
 
@@ -18,8 +22,9 @@ public class student extends user {
         this.studentIntitution = Objects.requireNonNull(studentIntitution);
     }
 
-    public void SearchRoom(String location, String dateRange, int maxOccupancy) {
-
+    public List<room> SearchRoom(roomRepository rooms, bookingRequestRepository bookings, String city,
+            LocalDate startDate, LocalDate endDate, int minOccupancy) {
+        return rooms.search(city, startDate, endDate, minOccupancy, bookings);
     }
 
     public void CreateBookingRequest(int roomId, String dateRange) {

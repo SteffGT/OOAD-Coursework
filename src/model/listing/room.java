@@ -15,12 +15,11 @@ public class room {
     private Set<feature> Feature;
     public int MaxOccupancy;
     public String Photo;
-    public availabilityCalendar Availability;
     public double rating;
 
-    public  room(int roomId, int OwnerId, String Title, String Description, String Address,
-        String City, String Postcode, double PricePerNight, Set<feature> Features, int MaxOccupancy,
-        String Photo, availabilityCalendar Availability, double rating){
+    public room(int roomId, int OwnerId, String Title, String Description, String Address,
+            String City, String Postcode, double PricePerNight, Set<feature> Features, int MaxOccupancy,
+            String Photo, double rating) {
 
         this.roomId = roomId;
         this.OwnerId = OwnerId;
@@ -33,27 +32,23 @@ public class room {
         this.Feature = new HashSet<>(Features);
         this.MaxOccupancy = MaxOccupancy;
         this.Photo = Photo;
-        this.Availability = Availability;
         this.rating = rating;
     }
 
-    //Behaviours of the room
-    public void isAvailable(){
-        //To be implemented
+    // Behaviours of the room
+
+    public void reserve() {
+        // To be implemented
     }
 
-    public void reserve(){
-        //To be implemented
-    }
-
-    public void addFeature(feature newFeature){
+    public void addFeature(feature newFeature) {
         this.Feature.add(newFeature);
     }
 
-    private void updateRating(double newRating){
+    private void updateRating(double newRating) {
         this.rating = newRating;
     }
-    
+
     public String toString() {
         return "Room{" +
                 "roomId=" + roomId +
@@ -67,54 +62,53 @@ public class room {
                 ", Feature=" + Feature +
                 ", MaxOccupancy=" + MaxOccupancy +
                 ", Photo='" + Photo + '\'' +
-                ", Availability=" + Availability +
                 ", rating=" + rating +
                 '}';
     }
 
-    //Getters
-    public int getRoomId(){
+    // Getters
+    public int getRoomId() {
         return this.roomId;
     }
 
-    public int getOwnerId(){
+    public int getOwnerId() {
         return this.OwnerId;
     }
-    
-    public String getTitle(){
+
+    public String getTitle() {
         return this.Title;
     }
-    
-    public String getDescription(){
+
+    public String getDescription() {
         return this.Description;
     }
-    
-    public String getAddress(){
+
+    public String getAddress() {
         return this.Address;
     }
-    
-    public String getCity(){
+
+    public String getCity() {
         return this.City;
     }
-    
-    public String getPostcode(){
+
+    public String getPostcode() {
         return this.Postcode;
     }
-    
-    public double getPricePerNight(){
+
+    public double getPricePerNight() {
         return this.PricePerNight;
     }
 
-    public Set<feature> getFeatures(){
+    public Set<feature> getFeatures() {
         return new HashSet<>(Feature);
     }
 
-    public int getMaxOccupancy(){
+    public int getMaxOccupancy() {
         return this.MaxOccupancy;
     }
 
-    public String getPhoto(){
+    public String getPhoto() {
         return this.Photo;
     }
-    
+
 }

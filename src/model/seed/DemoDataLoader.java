@@ -8,37 +8,39 @@ import java.util.*;
 
 public class DemoDataLoader {
 
-    /*
-     * This entire class simply loads some pre-defined demo data, to better
-     * demonstrate the application's functionality
-     */
+        /*
+         * This entire class simply loads some pre-defined demo data, to better
+         * demonstrate the application's functionality
+         */
 
-    public static void loadDemoData(userRepository users, roomRepository rooms, bookingRequestRepository requests) {
+        public static void loadDemoData(userRepository users, roomRepository rooms, bookingRequestRepository requests) {
 
-        // Seed some data
-        student Student = new student(1, "John Doe", "JohnDoe@email.com", "password123",
-                userRole.Student, true, java.time.LocalDateTime.now(), "Cardiff University");
+                // Seed some data
+                student Student = new student(1, "John Doe", "JohnDoe@email.com", "password123",
+                                userRole.Student, true, java.time.LocalDateTime.now(), "Cardiff University");
 
-        users.add(Student);
+                users.add(Student);
 
-        owner Owner = new owner(2, "Jane Smith", "JaneSmith@email.com", "123password",
-                userRole.Owner, true, java.time.LocalDateTime.now(), "Jane's Rentals", new ArrayList<>());
+                owner Owner = new owner(2, "Jane Smith", "JaneSmith@email.com", "123password",
+                                userRole.Owner, true, java.time.LocalDateTime.now(), "Jane's Rentals",
+                                new ArrayList<>());
 
-        users.add(Owner);
+                users.add(Owner);
 
-        Set<feature> features = new HashSet<>();
-        features.add(feature.Kitchen);
+                Set<feature> features = new HashSet<>();
+                features.add(feature.Kitchen);
 
-        room Room = new room(1, Owner.getUserId(), "Cozy Apartment", "A nice and cozy apartment in the city center.",
-                "123 Main Street", "Cardiff", "CF10 1AA", 150, features, 4, "photo.jpg", null, 4.5);
+                room Room = new room(1, Owner.getUserId(), "Cozy Apartment",
+                                "A nice and cozy apartment in the city center.",
+                                "123 Main Street", "Cardiff", "CF10 1AA", 150, features, 4, "photo.jpg", 4.5);
 
-        rooms.add(Room);
-        Owner.addRooms(Room.getRoomId());
+                rooms.add(Room);
+                Owner.addRooms(Room.getRoomId());
 
-        bookingRequest Request = new bookingRequest(requests.nextId(), Room.getRoomId(), Student.getUserId(),
-                java.time.LocalDate.of(2024, 10, 1), java.time.LocalDate.of(2024, 10, 7),
-                model.booking.status.PENDING, java.time.LocalDate.now(), java.time.LocalDate.now());
+                bookingRequest Request = new bookingRequest(requests.nextId(), Room.getRoomId(), Student.getUserId(),
+                                java.time.LocalDate.of(2024, 10, 1), java.time.LocalDate.of(2024, 10, 7),
+                                model.booking.status.PENDING, java.time.LocalDate.now(), java.time.LocalDate.now());
 
-        requests.add(Request);
-    }
+                requests.add(Request);
+        }
 }

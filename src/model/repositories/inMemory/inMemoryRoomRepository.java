@@ -2,8 +2,11 @@ package model.repositories.inMemory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
+
 import model.listing.room;
 import model.repositories.roomRepository;
+import model.repositories.bookingRequestRepository;
 
 public class inMemoryRoomRepository implements roomRepository {
 
@@ -54,6 +57,21 @@ public class inMemoryRoomRepository implements roomRepository {
         return new ArrayList<>(rooms);
     }
 
+    @Override
+    public List<room> search(String location, LocalDate startDate, LocalDate endDate, int minOccupancy,
+            bookingRequestRepository bookings) {
+        List<room> results = new ArrayList<>();
+        for (room r : rooms) {
+            boolean matchesLocation = r.getCity().equalsIgnoreCase(location);
+            boolean matchesOccupancy = r.getMaxOccupancy() >= minOccupancy;
+            boolean isAvailable = !bookings.hasConflictBooking(r.getRoomId(), startDate, endDate);
+
+            if (matchesLocation && matchesOccupancy && isAvailable) {
+                results.add(r);
+            }
+        }
+        return results;
+    }
 
     @Override
     public void remove(int id) {

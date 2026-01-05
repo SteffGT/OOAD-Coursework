@@ -10,10 +10,10 @@ public class bookingRequest {
     public LocalDate endDate;
     public status bookingStatus;
     private LocalDate dateOfRequest;
-    private LocalDate lastUpdated; 
+    private LocalDate lastUpdated;
 
     public bookingRequest(int bookingId, int user, int bookedRoom, LocalDate startDate,
-        LocalDate endDate, status bookingStatus, LocalDate dateOfRequest, LocalDate lastUpdated){
+            LocalDate endDate, status bookingStatus, LocalDate dateOfRequest, LocalDate lastUpdated) {
 
         this.bookingId = bookingId;
         this.user = user;
@@ -25,20 +25,20 @@ public class bookingRequest {
         this.lastUpdated = lastUpdated;
     }
 
-    //Behaviours of the bookingRequest
-    public void cancelRequest(){
+    // Behaviours of the bookingRequest
+    public void cancelRequest() {
         this.bookingStatus = status.CANCELLED;
     }
 
-    public void acceptRequest(){
+    public void acceptRequest() {
         this.bookingStatus = status.ACCEPTED;
     }
 
-    public void rejectRequest(){
+    public void rejectRequest() {
         this.bookingStatus = status.REJECTED;
     }
 
-    public void requestExpired(){
+    public void requestExpired() {
         this.bookingStatus = status.REJECTED;
     }
 
@@ -55,7 +55,7 @@ public class bookingRequest {
                 '}';
     }
 
-    //Getters
+    // Getters
     public int getBookingId() {
         return bookingId;
     }
@@ -70,6 +70,14 @@ public class bookingRequest {
 
     public status getBookingStatus() {
         return bookingStatus;
+    }
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
     }
 
     public LocalDate getDateOfRequest() {
