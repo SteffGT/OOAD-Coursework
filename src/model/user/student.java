@@ -2,6 +2,8 @@ package model.user;
 
 import java.util.Objects;
 
+import model.listing.room;
+
 public class student extends user {
 
     // Specific to the student class
@@ -17,7 +19,7 @@ public class student extends user {
     }
 
     public void SearchRoom(String location, String dateRange, int maxOccupancy) {
-        // Implementation for searching rooms
+
     }
 
     public void CreateBookingRequest(int roomId, String dateRange) {
