@@ -37,7 +37,7 @@ public class inMemoryRoomRepository implements roomRepository {
     @Override
     public room findByOwner(room Owner) {
         for (room room : rooms) {
-            if (room.getOwner().equals(Owner.getOwner())) {
+            if (room.getOwnerId() == Owner.getOwnerId()) {
                 return room;
             }
         }

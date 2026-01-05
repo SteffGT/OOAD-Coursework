@@ -1,21 +1,24 @@
 package model.user;
 
+import java.util.ArrayList;
 import java.util.List;
-import model.listing.room;
 
 public class owner extends user {
 
     private String PayoutDetails;
-    public List<room> ownerListings;
+    private List<Integer> ownerListings = new ArrayList<>();
     
     public owner(int userId, String username, String email, String hashedPassword, 
         userRole role, boolean isActive, java.time.LocalDateTime createdAt,
-        String PayoutDetails, List<room> ownerListings) {
-        
+        String PayoutDetails, List<Integer> ownerListings) {
         super(userId, username, email, hashedPassword, role, isActive, createdAt);
         
         this.PayoutDetails = PayoutDetails;
         this.ownerListings = ownerListings;
+    }
+
+    public void addRooms(int roomId){
+        ownerListings.add(roomId);
     }
 
     public void editListing(int roomId, int weeklyPrice){
@@ -25,4 +28,19 @@ public class owner extends user {
     public void respondToBooking(int bookingId, boolean accepted){
         //Implementation for responding to a booking request
     }
+
+    @Override
+    public String toString() {
+        return "Owner{" +
+                super.toString() +
+                ", PayoutDetails='" + PayoutDetails + '\'' +
+                ", ownerListings=" + ownerListings +
+                '}';
+    }
+
+    //getters
+    public List<Integer> getRoomIds(){
+        return ownerListings;
+    }
+
 }

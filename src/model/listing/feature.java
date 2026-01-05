@@ -4,5 +4,8 @@ public enum feature {
     Garden,
     Pool,
     Gym,
-    Fireplace
+    Fireplace,
+    Parking,
+    Wifi,
+    PetFriendly,
 }

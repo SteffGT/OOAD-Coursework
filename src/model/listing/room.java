@@ -1,11 +1,11 @@
 package model.listing;
 
-import java.util.Set;
 import java.util.HashSet;
+import java.util.Set;
 
 public class room {
     private int roomId;
-    private String Owner;
+    private int OwnerId;
     private String Title;
     private String Description;
     public String Address;
@@ -18,12 +18,12 @@ public class room {
     public availabilityCalendar Availability;
     public double rating;
 
-    protected room(int roomId, String Owner, String Title, String Description, String Address,
+    public  room(int roomId, int OwnerId, String Title, String Description, String Address,
         String City, String Postcode, double PricePerNight, Set<feature> Features, int MaxOccupancy,
         String Photo, availabilityCalendar Availability, double rating){
 
         this.roomId = roomId;
-        this.Owner = Owner;
+        this.OwnerId = OwnerId;
         this.Title = Title;
         this.Description = Description;
         this.Address = Address;
@@ -54,13 +54,31 @@ public class room {
         this.rating = newRating;
     }
     
+    public String toString() {
+        return "Room{" +
+                "roomId=" + roomId +
+                ", OwnerId=" + OwnerId +
+                ", Title='" + Title + '\'' +
+                ", Description='" + Description + '\'' +
+                ", Address='" + Address + '\'' +
+                ", City='" + City + '\'' +
+                ", Postcode='" + Postcode + '\'' +
+                ", PricePerNight=" + PricePerNight +
+                ", Feature=" + Feature +
+                ", MaxOccupancy=" + MaxOccupancy +
+                ", Photo='" + Photo + '\'' +
+                ", Availability=" + Availability +
+                ", rating=" + rating +
+                '}';
+    }
+
     //Getters
     public int getRoomId(){
         return this.roomId;
     }
-    
-    public String getOwner(){
-        return this.Owner;
+
+    public int getOwnerId(){
+        return this.OwnerId;
     }
     
     public String getTitle(){
