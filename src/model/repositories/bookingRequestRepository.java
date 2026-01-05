@@ -15,6 +15,12 @@ public interface bookingRequestRepository {
 
     boolean hasConflictBooking(int roomId, LocalDate startDate, LocalDate endDate);
 
+    List<bookingRequest> findByOwnerId(int ownerId, roomRepository rooms);
+
+    void approveRequests(int bookingId);
+
+    void rejectRequests(int bookingId);
+
     bookingRequest findByRoom(int bookedRoom);
 
     bookingRequest findAll();

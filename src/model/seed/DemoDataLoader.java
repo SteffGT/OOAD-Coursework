@@ -16,16 +16,21 @@ public class DemoDataLoader {
         public static void loadDemoData(userRepository users, roomRepository rooms, bookingRequestRepository requests) {
 
                 // Seed some data
-                student Student = new student(1, "John Doe", "JohnDoe@email.com", "password123",
+                student Student = new student(users.nextId(), "John Doe", "JohnDoe@email.com", "password123",
                                 userRole.Student, true, java.time.LocalDateTime.now(), "Cardiff University");
 
                 users.add(Student);
 
-                owner Owner = new owner(2, "Jane Smith", "JaneSmith@email.com", "123password",
+                owner Owner = new owner(users.nextId(), "Jane Smith", "JaneSmith@email.com", "123password",
                                 userRole.Owner, true, java.time.LocalDateTime.now(), "Jane's Rentals",
                                 new ArrayList<>());
 
                 users.add(Owner);
+
+                administrator Admin = new administrator(users.nextId(), "Admin", "Admin@email.com", "1234",
+                                userRole.Administrator, true, java.time.LocalDateTime.now());
+
+                users.add(Admin);
 
                 Set<feature> features = new HashSet<>();
                 features.add(feature.Kitchen);

@@ -11,35 +11,39 @@ public class owner extends user {
 
     private String PayoutDetails;
     private List<Integer> ownerListings = new ArrayList<>();
-    
-    public owner(int userId, String username, String email, String hashedPassword, 
-        userRole role, boolean isActive, java.time.LocalDateTime createdAt,
-        String PayoutDetails, List<Integer> ownerListings) {
+
+    public owner(int userId, String username, String email, String hashedPassword,
+            userRole role, boolean isActive, java.time.LocalDateTime createdAt,
+            String PayoutDetails, List<Integer> ownerListings) {
         super(userId, username, email, hashedPassword, role, isActive, createdAt);
-        
+
         this.PayoutDetails = PayoutDetails;
         this.ownerListings = ownerListings;
     }
 
-    public void addRooms(int roomId){
+    public void addRooms(int roomId) {
         ownerListings.add(roomId);
     }
 
-    public room editListing(int roomId, roomRepository rooms){
+    public room editListing(int roomId, roomRepository rooms) {
         return rooms.getRoomId(roomId);
     }
 
-    public void respondToBooking(int bookingId, boolean accepted, bookingRequestRepository requests){
+    public void respondToBooking(int bookingId, boolean accepted, bookingRequestRepository requests) {
         bookingRequest br = requests.findById(bookingId);
-        if(br == null){
+        if (br == null) {
             throw new IllegalArgumentException("Booking request not found");
         }
-        if (accepted){
+        if (accepted) {
             br.acceptRequest();
         } else {
             br.rejectRequest();
         }
-        
+
+    }
+
+    public List<bookingRequest> viewBookingRequests(bookingRequestRepository requests, roomRepository rooms) {
+        return requests.findByOwnerId(this.getUserId(), rooms);
     }
 
     @Override
@@ -51,8 +55,8 @@ public class owner extends user {
                 '}';
     }
 
-    //getters
-    public List<Integer> getRoomIds(){
+    // getters
+    public List<Integer> getRoomIds() {
         return ownerListings;
     }
 
